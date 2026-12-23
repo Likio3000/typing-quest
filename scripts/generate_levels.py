@@ -425,15 +425,20 @@ def main() -> int:
     spec = json.loads(SPEC_PATH.read_text())
     levels = generate_levels(spec, args.seed)
 
+    # Check the complete catalog before slicing an intentional preview.
+    target_count = spec.get("target_count")
+    if target_count is not None and len(levels) != target_count:
+        message = f"generated {len(levels)} levels, target_count is {target_count}"
+        if args.validate:
+            print(f"Error: {message}", file=sys.stderr)
+            return 1
+        print(f"Warning: {message}", file=sys.stderr)
+
     if args.count is not None:
         if args.count > len(levels):
             print(f"Requested count {args.count} exceeds generated total {len(levels)}", file=sys.stderr)
             return 1
         levels = levels[: args.count]
-
-    target_count = spec.get("target_count")
-    if target_count is not None and len(levels) != target_count:
-        print(f"Warning: generated {len(levels)} levels, target_count is {target_count}", file=sys.stderr)
 
     if args.validate:
         errors = validate_levels(levels)

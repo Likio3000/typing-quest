@@ -8,6 +8,7 @@
 - Live run (no auto-stop): `make run-live`
 - Smoke: `make smoke`
 - Regenerate levels: `make levels`
+- Test the Python generator with isolated inputs: `python3 -m unittest discover -s tests -v`. Validated builds check the full recipe's `target_count` before applying `--count`. Use `--output` for previews to protect the bundled catalog.
 - Unit tests: `xcodebuild -project TypingGame.xcodeproj -scheme TypingGame -configuration Debug -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting test -destination 'platform=macOS,arch=arm64' -only-testing:TypingGameTests`
 - Isolated UI build: `make ui-build`
 - Explicit, bounded UI cases: `make ui-test UI_TESTS='testCalibrationToggleKeepsImageAndPointCenters testCalibrationPersistsAcrossRelaunch'` (announces/controls only the test copy).

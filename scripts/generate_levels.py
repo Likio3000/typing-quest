@@ -15,6 +15,8 @@ DATA_DIR = ROOT / "LevelsSource" / "data"
 OUTPUT_PATH = ROOT / "TypingGame" / "levels.json"
 
 TOKEN_RE = re.compile(r"{{\s*([A-Z_]+)\s*}}")
+# Lowercase letters and digits can make an identifier invisible to TOKEN_RE.
+UNRESOLVED_FIELD_RE = re.compile(r"{{\s*[A-Za-z_][A-Za-z0-9_]*\s*}}")
 
 
 def load_text_list(path: Path) -> list[str]:
@@ -368,6 +370,11 @@ def validate_levels(levels: list[dict]) -> list[str]:
             if not pool:
                 errors.append(f"Level {level_id} missing pool")
         else:
+            source = level.get("source")
+            if isinstance(source, str) and source.startswith("template:"):
+                field = UNRESOLVED_FIELD_RE.search(fixed_text)
+                if field:
+                    errors.append(f"Level {level_id} ({source}) has unresolved field {field.group()}")
             if fixed_text.strip() != fixed_text:
                 errors.append(f"Level {level_id} fixedText not trimmed")
             for ch in fixed_text:

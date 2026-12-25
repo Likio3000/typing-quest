@@ -19,6 +19,12 @@ This regenerates `TypingGame/levels.json` and validates the output.
 
 ## Template Placeholders
 
+Use the exact uppercase names below. For example, `{{AMOUNT}}` generates a
+price. A typo such as `{{amount}}` or `{{AMOUNT2}}` can leave a field in the
+finished text. With `--validate`, the generator reports the affected level,
+template and unresolved identifier before writing the catalog. Static levels
+can still use literal double braces.
+
 Supported placeholders include:
 
 - `{{FIRST_NAME}}`, `{{LAST_NAME}}`, `{{NAME}}`

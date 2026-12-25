@@ -8,6 +8,7 @@
 - Live run (no auto-stop): `make run-live`
 - Smoke: `make smoke`
 - Regenerate levels: `make levels`
+- Check template fields without launching the app: `python3 -m unittest discover -s tests -p test_template_fields.py -v`. Fix unresolved identifiers in the named source template before regenerating.
 - Unit tests: `xcodebuild -project TypingGame.xcodeproj -scheme TypingGame -configuration Debug -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting test -destination 'platform=macOS,arch=arm64' -only-testing:TypingGameTests`
 - Isolated UI build: `make ui-build`
 - Explicit, bounded UI cases: `make ui-test UI_TESTS='testCalibrationToggleKeepsImageAndPointCenters testCalibrationPersistsAcrossRelaunch'` (announces/controls only the test copy).

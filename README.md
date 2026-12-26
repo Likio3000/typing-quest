@@ -66,6 +66,8 @@ Accuracy includes corrected mistakes: fixing an error does not erase it from the
 
 ## Validation and development
 
+For a quick launch check, run `make launch-check`. It builds the isolated Debug app, starts its executable directly, and requires the smoke readiness marker and a clean exit within `SMOKE_TIMEOUT` (default 12 seconds). It skips XCTest. Use `make run` when you need to interact with the app or inspect the window.
+
 Run the unit tests against an isolated preferences domain:
 
 ```sh

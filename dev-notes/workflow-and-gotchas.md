@@ -6,6 +6,7 @@
 - Run (20s auto-stop): `make run`
 - Clean + build + run: `make fresh-run`
 - Live run (no auto-stop): `make run-live`
+- For readiness alone, use `make launch-check` (isolated Debug build, direct launch, no XCTest).
 - Smoke: `make smoke`
 - Regenerate levels: `make levels`
 - Unit tests: `xcodebuild -project TypingGame.xcodeproj -scheme TypingGame -configuration Debug -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting test -destination 'platform=macOS,arch=arm64' -only-testing:TypingGameTests`
@@ -24,7 +25,7 @@
 
 1. Run `make build` first.
 2. Run `xcodebuild ... test -only-testing:TypingGameTests` for noninteractive domain checks; use isolated UI cases separately for rendered behavior.
-3. Before finishing an implementation task, run `make run RUN_FOR=20` to sanity-check runtime behavior.
+3. Use `make launch-check` for startup and clean exit. Use `make run RUN_FOR=20` to inspect interactive behavior.
 4. Use screenshot capture for visual UI verification when requested.
 
 ## UI test isolation
@@ -41,3 +42,5 @@
 - `make smoke` defaults to unit tests; `SMOKE_TESTS=ui/all` directs users to the isolated workflow instead of starting broad interactive automation.
 - The test fixture is nine characters, only honored by the isolated build. Real typing, metrics, completion UI and Enter navigation still run through production code.
 - Do not use `UITesting.enabled` to erase preferences in view-model initialization: it breaks persistence tests and can touch personal preferences in a hosted unit run.
+
+- CI uses the macOS 26 arm64 runner and calls `make ui-build` once. Only use `make launch-check-no-build` with a current isolated Debug build. Unit and UI cases reuse those products with `test-without-building`.

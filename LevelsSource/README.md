@@ -9,6 +9,14 @@ Source materials for generating `TypingGame/levels.json`.
 - `templates/`: Text templates with `{{PLACEHOLDER}}` tokens for data-entry and story levels.
 - `data/`: Text lists used by templates (names, cities, products, etc.).
 
+## Length fields
+
+Use a positive integer for `length` and two whole numbers for `wordLengthRange`.
+For example, `[1, 6]` works. Python can compare `true` as if it were `1`, but
+Swift rejects `[true, 6]` when decoding the catalog. A single invalid level
+can send the app to its fallback exercise. Keep booleans for flags such as
+`includeSpaces`. Run `make levels` to validate before replacing the catalog.
+
 ## Generate Levels
 
 ```sh

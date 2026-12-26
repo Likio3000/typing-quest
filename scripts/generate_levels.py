@@ -359,7 +359,9 @@ def validate_levels(levels: list[dict]) -> list[str]:
             errors.append(f"Level {level_id} missing description")
 
         length = level.get("length", 0)
-        if not isinstance(length, int) or length <= 0:
+        # Python treats True as 1, but Swift cannot decode a JSON boolean as Int.
+        valid_length = type(length) is int and length > 0
+        if not valid_length:
             errors.append(f"Level {level_id} invalid length {length}")
 
         fixed_text = level.get("fixedText")
@@ -381,11 +383,16 @@ def validate_levels(levels: list[dict]) -> list[str]:
         word_range = level.get("wordLengthRange", [])
         if not isinstance(word_range, list) or len(word_range) != 2:
             errors.append(f"Level {level_id} invalid wordLengthRange")
+        elif not all(
+            type(bound) is int or (isinstance(bound, float) and bound.is_integer())
+            for bound in word_range
+        ):
+            errors.append(f"Level {level_id} wordLengthRange requires whole numbers")
         else:
             lower, upper = word_range
             if lower < 1 or upper < 1 or lower > upper:
                 errors.append(f"Level {level_id} invalid wordLengthRange {word_range}")
-            if isinstance(length, int) and upper > length:
+            if valid_length and upper > length:
                 errors.append(f"Level {level_id} wordLengthRange exceeds length")
 
     return errors

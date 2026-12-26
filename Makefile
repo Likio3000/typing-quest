@@ -82,7 +82,11 @@ ui-test: ui-build
 	python3 scripts/test_ui_isolated.py $(UI_TESTS)
 
 # Quick readiness check for the isolated app. Keep full smoke coverage separate.
-.PHONY: launch-check
-launch-check:
+.PHONY: launch-check launch-check-no-build isolated-build
+launch-check: isolated-build
+
+isolated-build:
 	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration Debug -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting build
+
+launch-check launch-check-no-build:
 	SMOKE_LAUNCH_METHOD=direct SMOKE_TESTS=none scripts/smoke_run.sh "build/ui-isolated/Build/Products/Debug/$(APP_NAME).app"

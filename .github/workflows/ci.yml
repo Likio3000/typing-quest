@@ -6,16 +6,18 @@ on:
 
 jobs:
   tests:
-    runs-on: macos-14
+    runs-on: macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Xcode Version
         run: xcodebuild -version
-      - name: Run Tests
-        run: xcodebuild -project TypingGame.xcodeproj -scheme TypingGame -destination 'platform=macOS,arch=arm64' -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting test -only-testing:TypingGameTests
-      - name: Build isolated UI app
+      - name: Build isolated app and test bundles once
         run: make ui-build
+      - name: Check startup of the isolated build
+        run: make launch-check-no-build
+      - name: Run unit tests against the same build
+        run: xcodebuild -project TypingGame.xcodeproj -scheme TypingGame -destination 'platform=macOS,arch=arm64' -derivedDataPath build/ui-isolated TYPINGGAME_APP_ID=com.typinggame.app.uitesting test-without-building -only-testing:TypingGameTests
       - name: Test isolated UI behaviors
         run: >-
           python3 scripts/test_ui_isolated.py

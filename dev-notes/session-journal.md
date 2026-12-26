@@ -115,3 +115,4 @@
 
 ## 2026-12-26 — Isolated launch check
 - Added `make launch-check` for readiness feedback without the timed interactive session. Four isolated builds and launches passed with a median of 0.79 s for the three warm checks. Full smoke and UI targets are unchanged.
+- Updated CI after GitHub cancelled the macOS 14 runner. The readiness check, unit tests and bounded UI cases now share one isolated build. Local startup and all 364 unit tests passed against those products.

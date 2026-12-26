@@ -42,3 +42,5 @@
 - `make smoke` defaults to unit tests; `SMOKE_TESTS=ui/all` directs users to the isolated workflow instead of starting broad interactive automation.
 - The test fixture is nine characters, only honored by the isolated build. Real typing, metrics, completion UI and Enter navigation still run through production code.
 - Do not use `UITesting.enabled` to erase preferences in view-model initialization: it breaks persistence tests and can touch personal preferences in a hosted unit run.
+
+- CI uses the macOS 26 arm64 runner and calls `make ui-build` once. Only use `make launch-check-no-build` with a current isolated Debug build. Unit and UI cases reuse those products with `test-without-building`.

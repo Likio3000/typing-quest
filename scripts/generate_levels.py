@@ -423,6 +423,10 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     spec = json.loads(SPEC_PATH.read_text())
+    # Random(None) draws fresh entropy, unlike the default for an omitted key.
+    if args.validate and args.seed is None and "seed" in spec and spec["seed"] is None:
+        print("Cannot reproduce a null seed. Omit the seed key or pass --seed 0.", file=sys.stderr)
+        return 1
     levels = generate_levels(spec, args.seed)
 
     if args.count is not None:

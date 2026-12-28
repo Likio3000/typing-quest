@@ -17,6 +17,14 @@ python3 scripts/generate_levels.py --validate
 
 This regenerates `TypingGame/levels.json` and validates the output.
 
+### Reproducing a catalog
+
+Keep the recipe, input files and Python version fixed. Omitting `seed` uses
+`0`. An explicit `null` asks Python to pick a fresh seed, so `--validate`
+rejects it before writing unless you supply a command-line override.
+To try a repeatable preview without replacing the bundled catalog, run
+`python3 scripts/generate_levels.py --validate --seed 0 --output preview.json`.
+
 ## Template Placeholders
 
 Supported placeholders include:

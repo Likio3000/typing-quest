@@ -112,3 +112,6 @@
 - Preserved the five original local diffs in their own commit, on top of the three preexisting local commits. Prepared the validated hand-guide, native-window, scroll and test-isolation fixes for main; no additional product scope or repeat broad suites.
 - Expanded the public README with actual features, macOS/tool requirements, reproducible build/launch steps, practice/controls, automatic guidance and focused validation commands.
 - Moved six redundant development/test app bundles and five session-created old-version ZIPs to recoverable Trash. Kept the verified stable app (SHA 4ae7c2d6…), preference snapshots, source/history and test results. Recovery mapping: `~/Library/Application Support/Typing Quest/Backups/cleanup-manifest-20260907.json`.
+
+## 2026-12-29 — Reproducible level generation
+- Two validated builds of a test recipe with a null seed kept all 240 IDs but changed 122 texts. Validated builds now reject an unoverridden null seed before writing. CLI tests passed on Python 3.9 and 3.14. The bundled recipe reproduced its original catalog byte for byte.

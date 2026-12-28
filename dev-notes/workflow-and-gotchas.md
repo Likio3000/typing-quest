@@ -22,6 +22,8 @@
 
 ## Practical Validation Strategy
 
+Run `python3 -m unittest discover -s tests -p test_level_seed.py -v` to check seed handling across processes. An explicit `--seed 0` overrides a null recipe seed.
+
 1. Run `make build` first.
 2. Run `xcodebuild ... test -only-testing:TypingGameTests` for noninteractive domain checks; use isolated UI cases separately for rendered behavior.
 3. Before finishing an implementation task, run `make run RUN_FOR=20` to sanity-check runtime behavior.
